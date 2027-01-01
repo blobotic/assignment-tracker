@@ -1,10 +1,10 @@
 # Assignment Tracker
 
-A Chrome new tab page for deadlines, upcoming events, and a reading list. Edit tasks like a spreadsheet, see what you finished this week, and keep paper notes in Markdown.
+A Chrome new tab page for assignments, long-term goals, and a reading list. Edit tasks like a spreadsheet, connect them to milestones, and keep paper notes in Markdown.
 
-![Dashboard with an editable assignment table, four upcoming events, and progress by topic](docs/dashboard.png)
+![Dashboard showing assignments, upcoming events, and the next action for each goal](docs/dashboard.png)
 
-[Install](#install) · [Keyboard shortcuts](#keyboard-shortcuts) · [Calendar](#google-calendar) · [Markdown notes](#markdown-notes)
+[Install](#install) · [Goals](#goals) · [Reading Log](#reading-log) · [Keyboard shortcuts](#keyboard-shortcuts) · [Calendar](#google-calendar) · [Markdown notes](#markdown-notes)
 
 ## Install
 
@@ -31,9 +31,23 @@ Click a status to cycle through **Not Started → In Progress → Done**. Right-
 
 Click a statistic or project bar to filter the table. Finished topics drop out of Project progress. Tasks more than three weeks away fade until you hover over or select them.
 
-## Activity
+Use **Goals ⇄** beside Project progress to see each active goal’s next task and milestone count. Click a goal to open its details. The dashboard remembers your choice.
 
-The heatmap shows 28 weeks of completions. Click a day to filter the list, or click a completed assignment to reopen it. A completion without a recorded date stays in the list but doesn’t count toward a heatmap day.
+## Goals
+
+Open **Goals → ＋ New goal**. Add a topic, an optional target date, and one milestone per line. For a portfolio, a milestone might be “Draft the case studies” and the next task might be “Polish the typography study.”
+
+![Goals table with the selected portfolio’s milestones, linked assignments, readings, and 28-day activity strip](docs/goals.png)
+
+- **Progress** counts completed milestones. Use the arrows to reorder them and the pencil to edit a name or completion date. Finishing all milestones moves the goal to **Reached**. You can also mark it reached manually or reopen it.
+- **Linked tasks** stay in the assignment table. Create one here or link an existing task. Use ↑ to make a task the next action. The × unlinks it without deleting it.
+- **Linked readings** open the corresponding entry in the Reading Log.
+- **Needs attention** lists active goals with no open task or no recorded progress for 14 days. Click **Review after 14 days** to change the interval. The 28-day strip uses recorded completions and reading dates.
+- **Edit goal** lets you archive, restore, or delete a goal. Deleting a goal leaves its assignments and readings intact.
+
+### Activity
+
+Open **Goals → Activity** for 28 weeks of assignment completions. Click a day to filter the list, or click a completed assignment to reopen it. A completion without a recorded date stays in the list but doesn’t count toward a heatmap day.
 
 ![Activity with a green 28-week heatmap and dated completion history](docs/activity.png)
 
@@ -45,7 +59,7 @@ arXiv entries can fill in the title, authors, categories, and publication date a
 
 ![Reading Log showing a draggable queue above previously read articles, with publication dates and Markdown notes](docs/reading-log.png)
 
-*All three screenshots use fictional examples. A new installation starts empty.*
+*All screenshots use fictional examples. A new installation starts empty.*
 
 ## Keyboard shortcuts
 
@@ -54,7 +68,7 @@ arXiv entries can fill in the title, authors, categories, and publication date a
 | **Ctrl + ← / →** | Switch views |
 | **Arrow keys** or **Tab / Shift + Tab** | Move between cells |
 | **Enter** / **Esc** | Edit or confirm / cancel |
-| **N** | Add an assignment or reading entry |
+| **N** | Add an assignment, goal, or reading entry in the current view |
 | **Space** | Toggle assignment completion |
 | **F** | Toggle focus mode on the Dashboard |
 | **Ctrl + Z** | Undo an assignment change |
@@ -85,7 +99,7 @@ Click the filename to create a Markdown note from the template or open a previou
 
 ## Data and privacy
 
-Assignments, completion history, reading entries, preferences, and optional calendar links live in the Chrome profile’s local extension storage. Calendar previews use session storage. Notes are separate files on disk.
+Assignments, goals, completion history, reading entries, preferences, and optional calendar links live in the Chrome profile’s local extension storage. The tracker adds stable IDs to older entries when you first link them. Calendar previews use session storage. Notes are separate files on disk.
 
 The tracker sends paper identifiers to arXiv for metadata and fetches connected calendar feeds directly from Google. It has no application server or analytics. Keep private links, notes, exports, and local path changes out of commits.
 

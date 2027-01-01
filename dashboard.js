@@ -1,6 +1,6 @@
 "use strict";
 
-const names = ["Dashboard", "Activity", "Reading Log"],
+const names = ["Dashboard", "Goals", "Reading Log"],
   states = ["Not Started", "In Progress", "Done", "Quiz/Exam"],
   classes = ["notstarted", "inprogress", "done", "quizexam"],
   colors = ["#9c27b0", "#2196f3", "#4caf50", "#ff9800", "#e91e63"];
@@ -46,7 +46,9 @@ function save() {
 }
 function back() {
   if (!undo.length) return;
+  const ids = new Map(tasks.map((t) => [t.id, t.uid]));
   tasks = JSON.parse(undo.pop());
+  for (const t of tasks) t.uid ??= ids.get(t.id);
   el("#message").hidden = true;
   saveTasks();
   render();
@@ -64,6 +66,10 @@ let pageIndex = 0,
   capacity = 1,
   pageCount = 1;
 function fit() {
+  if (tab === 1 && !Goals.history) {
+    el("#pages").hidden = true;
+    return;
+  }
   let items = [];
   if (tab === 0) {
     el("#pages").hidden = true;
@@ -111,6 +117,7 @@ window.addEventListener("resize", () => {
   if (initialized && tab !== 2 && !busy()) render();
 });
 function go(i) {
+  Goals.history = false;
   storage.set({
     currentScreen: ["assignment-tracker", "levels", "research-logs"][i],
   });
@@ -129,6 +136,7 @@ function reveal() {
     list.scrollTop += r.bottom - frame.bottom + 2;
 }
 function render() {
+  const restoreGoals = Goals.capture();
   const readingTop = el(".readingRows")?.scrollTop || 0;
   const top = cur === -1 ? 0 : el(".assignmentRows")?.scrollTop || 0;
   el("nav").innerHTML = names
@@ -146,7 +154,9 @@ function render() {
   el("main").innerHTML =
     "<h1>" +
     (tab
-      ? names[tab]
+      ? tab === 1 && Goals.history
+        ? "Activity"
+        : names[tab]
       : focusMode
         ? "Assignment Tracker"
         : base.toLocaleDateString("en-US", {
@@ -155,7 +165,7 @@ function render() {
             day: "numeric",
           })) +
     "</h1>" +
-    [sheet, activity, logs][tab]();
+    [sheet, Goals.view, logs][tab]();
   all(".project b").forEach((bar, i) => {
     let key = projects[projectPage * 4 + i],
       w = bar.style.width;
@@ -170,6 +180,7 @@ function render() {
 
   fit();
   wire();
+  restoreGoals();
   if (tab === 2) {
     el(".readingRows").scrollTop = readingTop;
     ri = Math.max(0, Math.min(ri, entries.length - 1));
@@ -232,6 +243,8 @@ function expand() {
   render();
 }
 function more() {
+  if (Goals.compact)
+    return "<div class=extras>" + agenda() + Goals.panel() + "</div>";
   const names = new Set(tasks.filter((t) => t.s !== 2).map((t) => t.c));
   projects = [
     ...new Set([...projectOrder.filter((p) => names.has(p)), ...names]),
@@ -242,7 +255,7 @@ function more() {
     "<div class=extras>" +
     agenda() +
     "<section><h3>Project progress" +
-    (projects.length ? "<span>Click to filter</span>" : "") +
+    '<button class="swap" data-goal="swap">Goals ⇄</button>' +
     (projects.length > 4
       ? '<button data-click="nextProjects">Next ›</button>'
       : "") +
@@ -534,7 +547,15 @@ function add() {
   project = null;
   cur = seq++;
   col = 2;
-  tasks.unshift({ id: cur, d: offset(0), c: "N/A", t: "", s: 0, prev: 0 });
+  tasks.unshift({
+    id: cur,
+    uid: crypto.randomUUID(),
+    d: offset(0),
+    c: "N/A",
+    t: "",
+    s: 0,
+    prev: 0,
+  });
   render();
   reveal();
   edit("", true);
@@ -786,6 +807,7 @@ function capture(raw) {
   }
   const old = entries.findIndex((r) => r.key === e.key);
   if (old < 0) {
+    e.uid = crypto.randomUUID();
     entries.unshift(e);
     readingOrder.unshift(e);
     saveReading();
@@ -1021,9 +1043,7 @@ function logs() {
                 : "<span class=rl-toread>TO READ</span>") +
               "</button>",
             esc(r.date),
-            '<div data-title>' +
-              esc(r.title) +
-              "</div>",
+            "<div data-title>" + esc(r.title) + "</div>",
             esc(r.author),
             '<a target=_blank rel="noopener noreferrer" class=rl-link-anchor href="' +
               esc(r.url) +
@@ -1057,6 +1077,7 @@ document.onkeydown = (e) => {
   )
     return;
   let k = e.key;
+  if (tab === 1 && !Goals.history && Goals.key(e)) return;
   if (k === "PageUp" || k === "PageDown") {
     e.preventDefault();
     const direction = k === "PageUp" ? -1 : 1;
@@ -1437,6 +1458,7 @@ function readingKey(e) {
   if (k === "n") {
     e.preventDefault();
     let r = loadPaper({ Title: "", Date: "TO READ" });
+    r.uid = crypto.randomUUID();
     entries.unshift(r);
     render();
     editReading(0, 3);
@@ -1488,7 +1510,14 @@ function readingKey(e) {
 const storage = chrome.storage.local;
 const taskKeys = ["assignments", "completed"],
   paperKeys = ["researchPapers"],
-  eventKeys = ["dashboardEvents"];
+  eventKeys = ["dashboardEvents"],
+  modelKeys = [
+    ...taskKeys,
+    ...paperKeys,
+    ...eventKeys,
+    "trackerGoals",
+    "goalPreferences",
+  ];
 const snapshot = {};
 function stable(obj) {
   return JSON.stringify(obj, (k, v) =>
@@ -1516,6 +1545,7 @@ function dateOnly(v) {
 function loadTask(r) {
   return {
     original: r,
+    uid: r.trackerId,
     id: seq++,
     c: String(r.Class ?? ""),
     t: String(r.Assignment ?? ""),
@@ -1531,6 +1561,7 @@ function taskData(t) {
   const o = t.original || {};
   // Patch only edited fields. Legacy dates and any unrecognized fields stay intact.
   const data = { ...o };
+  if (t.uid) data.trackerId = t.uid;
   if (t.d !== dateOnly(o.Date)) data.Date = t.d.replaceAll("-", "/");
   if (t.c !== String(o.Class ?? "") || !t.original) data.Class = t.c;
   if (t.t !== String(o.Assignment ?? "") || !t.original) data.Assignment = t.t;
@@ -1552,6 +1583,7 @@ function loadPaper(p) {
       : null;
   return {
     original: p,
+    uid: p.trackerId,
     title: p.Title || "",
     category: p.Categories || "",
     author: p.Authors || "",
@@ -1567,6 +1599,7 @@ function loadPaper(p) {
 function paperData(r) {
   const o = r.original || {};
   const data = { ...o };
+  if (r.uid) data.trackerId = r.uid;
   const initial = loadPaper(o);
   for (const [key, field] of Object.entries({
     Title: "title",
@@ -1611,8 +1644,8 @@ function applyData(data) {
     ...(data.researchPapers || []).map(loadPaper),
   );
   sortReading();
-  for (const k of [...taskKeys, ...paperKeys, ...eventKeys])
-    snapshot[k] = stable(data[k] || []);
+  Goals.load(data);
+  for (const k of modelKeys) snapshot[k] = stable(data[k] || []);
   undo = [];
   cur = -1;
   initialized = true;
@@ -1633,21 +1666,28 @@ function persist(values) {
         const live = await storage.get(keys);
         if (keys.some((k) => stable(live[k] || []) !== snapshot[k])) {
           warn(
-            "Another tab changed this list. Reload to see it. Your latest edit was not saved.",
+            "Another tab changed this list. Your edit was not saved. Please retry.",
           );
+          refreshPending = true;
           return;
         }
         await storage.set(next);
         for (const k of keys) snapshot[k] = stable(next[k]);
       }),
     )
-    .catch((e) => warn("Unable to save · " + e.message));
+    .catch((e) => warn("Unable to save · " + e.message))
+    .finally(() => {
+      if (refreshPending) refresh();
+    });
 }
-function saveTasks() {
+function taskValues() {
   const values = { assignments: [], completed: [] };
   for (const t of tasks)
     values[t.s === 2 ? "completed" : "assignments"].push(taskData(t));
-  persist(values);
+  return values;
+}
+function saveTasks() {
+  persist(taskValues());
 }
 function saveReading() {
   persist({ researchPapers: readingOrder.map(paperData) });
@@ -1661,19 +1701,29 @@ function busy() {
     el("#capture")?.value
   );
 }
+let refreshPending = false;
 function refresh() {
-  if (!initialized || document.hidden || busy()) return;
+  if (!initialized || document.hidden || busy()) {
+    refreshPending = true;
+    return;
+  }
+  refreshPending = false;
   const pending = writing;
   pending.then(async () => {
     const data = await storage.get([
-      ...taskKeys,
-      ...paperKeys,
-      ...eventKeys,
+      ...modelKeys,
       "classColors",
       "classOrder",
       "knownFiles",
     ]);
-    if (pending !== writing || busy()) return;
+    if (pending !== writing) {
+      writing.then(refresh);
+      return;
+    }
+    if (busy()) {
+      refreshPending = true;
+      return;
+    }
     knownFiles = new Set(data.knownFiles || []);
     if (
       Object.keys(snapshot).some((k) => snapshot[k] !== stable(data[k] || []))
@@ -1687,6 +1737,21 @@ function refresh() {
   });
 }
 window.addEventListener("focus", refresh);
+for (const type of [
+  "close",
+  "focusout",
+  "pointerup",
+  "pointercancel",
+  "keydown",
+]) {
+  document.addEventListener(
+    type,
+    () => {
+      if (refreshPending) queueMicrotask(refresh);
+    },
+    true,
+  );
+}
 document.addEventListener("visibilitychange", refresh);
 chrome.storage.onChanged.addListener((changes, area) => {
   if (
@@ -1697,9 +1762,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 storage
   .get([
-    ...taskKeys,
-    ...paperKeys,
-    ...eventKeys,
+    ...modelKeys,
     "classColors",
     "classOrder",
     "knownFiles",
