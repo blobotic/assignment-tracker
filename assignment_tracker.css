@@ -1,0 +1,122 @@
+.entry-row {
+	display: flex;
+}
+
+.entry-header {
+	display: flex;
+	font-weight: bold;
+}
+
+.topdiv {
+	margin-left: 10vw;
+}
+
+.date {
+}
+
+.class {
+	width: 10vw !important;
+}
+
+.name {
+}
+
+.status {
+	width: 10vw !important;
+}
+
+.rem {
+
+}
+
+.cell {
+	width: 15vw;
+	padding: 15px;
+	position: relative;
+	text-align: center;
+}
+
+.selected {
+	background-color: #e6f2ff;
+	outline: 2px solid #0066cc;
+
+}
+
+.cell-input {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	padding: 15px;
+	border: none;
+	box-sizing: border-box;
+}
+
+.cell-input:focus {
+	border: none;
+	outline: none;
+}
+
+.notstarted {
+    background-color: #c3e1f7;
+    color: #2853b1;
+    border-radius: 4px;
+}
+.inprogress {
+    background-color: #FFB6C1;
+    color: #900;
+    border-radius: 4px;
+}
+.done {
+    background-color: #d3ecbb;
+    color: #387349;
+    border-radius: 4px;
+}
+
+.quizexam {
+	background-color: #fbe39b;
+	color: #4b3820;
+	border-radius: 4px;
+}
+
+/* Styles for status dropdown */
+.status-dropdown {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+/*    padding: 15px;*/
+    border: #0066cc;
+    background-color: #e6f2ff;
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    font-size: inherit;
+
+/*    background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");*/
+/*    background-repeat: no-repeat;*/
+/*    background-position: right 8px center;*/
+}
+
+.status-dropdown:focus {
+    outline: none;
+    text-align: center;
+}
+
+/* Dropdown option styles */
+.status-dropdown option {
+    padding: 10px;
+}
+
+/* Adjusting the status cell padding for better appearance */
+.status.cell {
+    margin: 13px;
+    padding: 2px;
+    border-radius: 8px;
+    text-align: center;
+}

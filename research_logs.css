@@ -1,0 +1,199 @@
+/* Research Logs Styles */
+
+.rl-screen-header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	margin-bottom: 8px;
+}
+
+.rl-hint {
+	font-size: 13px;
+	color: #888;
+	text-align: center;
+	margin-bottom: 20px;
+	letter-spacing: 0.02em;
+}
+
+.rl-hint kbd {
+	background: #f0f0f0;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	padding: 2px 6px;
+	font-size: 12px;
+	font-family: monospace;
+}
+
+/* Table wrapper */
+.rl-table-wrapper {
+	margin-left: 2vw;
+	margin-right: 2vw;
+	overflow-x: auto;
+}
+
+/* Header row */
+.rl-entry-header {
+	display: flex;
+	font-weight: 700;
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: #555;
+	border-bottom: 2px solid #ddd;
+	padding-bottom: 6px;
+	margin-bottom: 4px;
+}
+
+/* Data row */
+.rl-entry-row {
+	display: flex;
+	border-bottom: 1px solid #f0f0f0;
+	transition: background 0.12s;
+}
+
+.rl-entry-row:hover {
+	background: #fafafa;
+}
+
+/* Cells */
+.rl-cell {
+	padding: 10px 12px;
+	position: relative;
+	font-size: 14px;
+	color: #222;
+	cursor: default;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	box-sizing: border-box;
+	align-self: center;
+}
+
+/* Column widths */
+.rl-categories { width: 18vw; min-width: 130px; }
+.rl-date       { width: 10vw; min-width: 90px; }
+.rl-published  { width: 10vw; min-width: 90px; }
+.rl-title      { width: 28vw; min-width: 180px; font-weight: 500; }
+.rl-authors    { width: 15vw; min-width: 130px; color: #555; }
+.rl-link       { width: 7vw;  min-width: 70px; text-align: center; }
+.rl-summary    { width: 7vw;  min-width: 80px; text-align: center; }
+
+/* TO READ date badge */
+.rl-toread {
+	color: #c05c00 !important;
+	font-weight: 700;
+	font-size: 12px;
+	letter-spacing: 0.04em;
+}
+
+/* Selected cell */
+.rl-cell.rl-selected {
+	background-color: #e8f0fe;
+	outline: 2px solid #4285f4;
+	border-radius: 4px;
+}
+
+/* Inline edit input */
+.rl-cell-input {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	padding: 10px 12px;
+	border: none;
+	background: #fff;
+	box-sizing: border-box;
+	font-size: 14px;
+	font-family: inherit;
+	outline: 2px solid #4285f4;
+	border-radius: 4px;
+}
+
+.rl-cell-input:focus {
+	outline: 2px solid #4285f4;
+}
+
+/* Link anchor — show full URL, truncated */
+.rl-link-anchor {
+	color: #4285f4;
+	text-decoration: none;
+	font-size: 12px;
+	font-weight: 400;
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	max-width: 100%;
+}
+
+.rl-link-anchor:hover {
+	text-decoration: underline;
+}
+
+/* Flash animation when Ctrl+C copies a cell */
+.rl-cell.rl-copied {
+	background-color: #c8f7c5 !important;
+	outline-color: #34a853 !important;
+	transition: background-color 0.05s;
+}
+
+
+
+
+.rl-paste-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.35);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+}
+
+.rl-paste-box {
+	background: white;
+	border-radius: 14px;
+	padding: 28px 32px;
+	box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+	min-width: 480px;
+	max-width: 680px;
+}
+
+.rl-paste-title {
+	font-size: 18px;
+	font-weight: 700;
+	color: #222;
+	margin-bottom: 16px;
+}
+
+.rl-paste-input {
+	width: 100%;
+	font-size: 15px;
+	padding: 10px 14px;
+	border: 2px solid #ccc;
+	border-radius: 8px;
+	box-sizing: border-box;
+	outline: none;
+	font-family: monospace;
+	color: #333;
+	transition: border-color 0.15s;
+}
+
+.rl-paste-input:focus {
+	border-color: #4285f4;
+}
+
+.rl-paste-hint {
+	font-size: 12px;
+	color: #999;
+	margin-top: 10px;
+}
+
+.rl-paste-status {
+	font-size: 13px;
+	margin-top: 8px;
+	min-height: 18px;
+	font-weight: 500;
+}

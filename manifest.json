@@ -1,0 +1,23 @@
+{
+  "name": "Chrome Assignment Tracker",
+  "description": "assignment tracker but cleaner + in chrome!",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_icon": "icon.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://export.arxiv.org/"
+  ]
+}

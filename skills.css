@@ -1,0 +1,286 @@
+/* Goals / Levels Styles */
+.goals-container {
+	padding: 20px;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 30px;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.goal-card {
+	background: white;
+	border: 3px solid #ddd;
+	border-radius: 16px;
+	padding: 24px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	flex: 1 1 calc(40% - 15px); /* Add this line */
+	min-width: 500px; /* Add this line - adjust as needed */
+    max-height: 30%;
+    cursor: grab;
+}
+
+.goal-card.dragging {
+	opacity: 0.5;
+	cursor: grabbing;
+}
+
+.goal-card.drag-over {
+	border-color: #0066cc;
+	transform: scale(1.02);
+}
+
+.goal-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.goal-header {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	margin-bottom: 20px;
+}
+
+.goal-name {
+	font-size: 24px;
+	font-weight: bold;
+	color: #333;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.color-picker-circle {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	/* border: 2px solid #ddd; */
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	flex-shrink: 0;
+}
+
+.color-picker-circle:hover {
+	transform: scale(1.15);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.color-picker-popup {
+	background: white;
+	border: 2px solid #ddd;
+	border-radius: 12px;
+	padding: 12px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 10000;
+}
+
+.color-picker-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+}
+
+.color-option {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	cursor: pointer;
+	border: 2px solid transparent;
+	transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.color-option:hover {
+	transform: scale(1.15);
+	border-color: #666;
+}
+
+.color-option.selected {
+	border-color: #333;
+	border-width: 3px;
+}
+
+.goal-progress-container {
+	width: 40%;
+	max-width: 400px;
+	position: relative;
+	height: 30px;
+	background: #f0f0f0;
+	border-radius: 15px;
+	overflow: hidden;
+}
+
+.goal-progress-bar {
+	height: 100%;
+	border-radius: 15px;
+	transition: width 0.3s ease;
+}
+
+.goal-progress-text {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	font-size: 14px;
+	font-weight: 600;
+	color: #333;
+}
+
+.goal-content {
+	display: flex;
+	gap: 30px;
+}
+
+.goal-heatmap {
+	flex: 1;
+	min-width: 0;
+}
+
+.goal-tasks {
+	flex: 1;
+	min-width: 0;
+}
+
+.tasks-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.heatmap-title, .tasks-title {
+	font-size: 16px;
+	font-weight: 600;
+	color: #555;
+}
+
+.add-task-btn {
+	background-color: #4CAF50;
+	color: white;
+	border: none;
+	border-radius: 50%;
+	width: 30px;
+	height: 30px;
+	font-size: 20px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.2s ease;
+}
+
+.add-task-btn:hover {
+	background-color: #45a049;
+}
+
+.tasks-list {
+	max-height: 100px;
+	overflow-y: auto;
+	padding-right: 8px;
+}
+
+.tasks-list::-webkit-scrollbar {
+	width: 8px;
+}
+
+.tasks-list::-webkit-scrollbar-track {
+	background: #f1f1f1;
+	border-radius: 4px;
+}
+
+.tasks-list::-webkit-scrollbar-thumb {
+	background: #888;
+	border-radius: 4px;
+}
+
+.tasks-list::-webkit-scrollbar-thumb:hover {
+	background: #555;
+}
+.heatmap-grid {
+    margin-top: 12px;
+	display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 1fr);
+	gap: 2px 5px;
+	height: 100px;
+	width: max-content;
+}
+
+.heatmap-cell {
+	aspect-ratio: 1;
+    background: white;
+	/* background: #eee; */
+	border-radius: 1px;
+	transition: transform 0.2s ease;
+	cursor: pointer;
+}
+
+.heatmap-cell:hover {
+	transform: scale(1.2);
+	z-index: 10;
+}
+
+.task-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px;
+	background: #f9f9f9;
+	border-radius: 8px;
+	margin-bottom: 8px;
+	transition: background 0.2s ease;
+}
+
+.task-item:hover {
+	background: #f0f0f0;
+}
+
+.task-item.completed {
+	opacity: 0.6;
+}
+
+.task-item.completed .task-name {
+	text-decoration: line-through;
+}
+
+.task-checkbox {
+	width: 20px;
+	height: 20px;
+	cursor: pointer;
+}
+
+.task-name {
+	flex: 1;
+	font-size: 15px;
+	color: #333;
+}
+
+.task-name-input {
+	flex: 1;
+	font-size: 15px;
+	padding: 4px 8px;
+	border: 2px solid #0066cc;
+	border-radius: 4px;
+	outline: none;
+}
+
+.task-xp {
+	font-size: 14px;
+	font-weight: 600;
+	min-width: 60px;
+	text-align: right;
+}
+
+.task-xp-input {
+	width: 60px;
+	font-size: 14px;
+	font-weight: 600;
+	padding: 4px 8px;
+	border: 2px solid #0066cc;
+	border-radius: 4px;
+	outline: none;
+	text-align: right;
+}
