@@ -19,5 +19,8 @@
   ],
   "host_permissions": [
     "https://export.arxiv.org/"
+  ],
+  "optional_host_permissions": [
+    "https://calendar.google.com/*"
   ]
 }

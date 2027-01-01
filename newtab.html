@@ -1,74 +1,18 @@
-<html>
-  <head>
-    <link rel="stylesheet" href="newtab.css">
-    <link rel="stylesheet" href="assignment_tracker.css">
-    <link rel="stylesheet" href="skills.css">
-    <link rel="stylesheet" href="research_logs.css">
-  </head>
-  <body tabindex="-1">
-    <!-- Assignment Tracker Screen -->
-    <div id="screen-assignment-tracker" class="screen" style="display:none">
-      <div style="margin-top: 30px;"></div>
-      <h1 style="text-align: center;">Assignment Tracker</h1>
-      <div class="topdiv" style="margin-top: 30px;">      
-        <div class="entry-header">
-        <div class="cell date">Date</div>
-        <div class="cell class">Class</div>
-        <div class="cell name">Assignment</div>
-        <div class="cell status">Status</div>
-        <div class="cell rem">Days Left</div>
-        </div>
-      </div>
-      <div id="assignments" class="topdiv"></div>
-      <div style="padding-bottom: 80px;"></div>
-    </div>
-
-    <!-- Levels Screen -->
-    <div id="screen-levels" class="screen" style="display: none;">
-      <div style="margin-top: 30px;"></div>
-      <h1 style="text-align: center;">Levels</h1>
-      <div id="goals-container" class="goals-container">
-        <!-- Goals will be dynamically inserted here -->
-      </div>
-      <div style="padding-bottom: 80px;"></div>
-    </div>
-
-    <!-- Research Logs Screen -->
-    <div id="screen-research-logs" class="screen" style="display: none;">
-      <div style="margin-top: 30px;"></div>
-      <h1 style="text-align: center;">Paper Logs</h1>
-      <p class="rl-hint">
-        <kbd>Ctrl+P</kbd> to add paper via URL 
-        <kbd>n</kbd> new row 
-        <kbd>Delete</kbd> remove row 
-        <kbd>Enter</kbd> edit cell
-        <kbd>Esc</kbd> cancel
-      </p>
-      <div class="rl-table-wrapper">
-        <div class="rl-entry-header">
-          <div class="rl-cell rl-categories">Categories</div>
-          <div class="rl-cell rl-date">Date Read</div>
-          <div class="rl-cell rl-published">Published</div>
-          <div class="rl-cell rl-title">Title</div>
-          <div class="rl-cell rl-authors">Authors</div>
-          <div class="rl-cell rl-link">Link</div>
-          <div class="rl-cell rl-summary">Notes</div>
-        </div>
-        <div id="research-logs-table"></div>
-      </div>
-      <div style="padding-bottom: 80px;"></div>
-    </div>
-
-    <!-- Navigation Bar -->
-    <div id="navbar" class="navbar">
-      <div class="nav-item" data-screen="assignment-tracker">Assignment Tracker</div>
-      <div class="nav-item" data-screen="levels">Levels</div>
-      <div class="nav-item" data-screen="research-logs">Paper Logs</div>
-    </div>
-
-    <script src="assignment_tracker.js"></script>
-    <script src="skills.js"></script>
-    <script src="research_logs.js"></script>
-    <script src="load_pages.js"></script>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>New Tab</title
+  ><link rel="stylesheet" href="dashboard.css" />
+  <body>
+    <dialog></dialog>
+    <main></main>
+    <div id="pages"></div>
+    <div id="message" hidden></div>
+    <nav class="navbar"></nav>
+    <script src="paper-helpers.js"></script>
+    <script src="calendar.js"></script>
+    <script src="dashboard.js"></script>
   </body>
 </html>

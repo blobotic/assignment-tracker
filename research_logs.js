@@ -48,7 +48,7 @@ function buildTemplateContent(paper) {
  */
 async function openNotesFile(paper) {
 	const filename = getFilenameFromPaper(paper);
-	const filePath = `C:/Victoria/Papers/${filename}`;
+	const filePath = `C:/Papers/${filename}`;
 	const fileUrl  = `file:///${filePath.replace(/\\/g, '/')}`;
 
 	// Already created by the extension — just open it
@@ -315,7 +315,7 @@ class ResearchLogEditor {
 				} else if (key === "Summary") {
 					if (item["Title"]) {
 						const filename = getFilenameFromPaper(item);
-						const filePath = `C:/Victoria/Papers/${filename}`;
+						const filePath = `C:/Papers/${filename}`;
 						const fileUrl  = `file:///${filePath.replace(/\\/g, '/')}`;
 						const a        = document.createElement("a");
 						a.href         = "#";

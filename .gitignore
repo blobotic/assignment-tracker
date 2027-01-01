@@ -1,0 +1,19 @@
+# Private calendar feeds, local inboxes, and exports
+*.ics
+*.ical
+inbox*.json
+inbox*.jsonl
+*.local.json
+.env
+.env.*
+/exports/
+/backups/
+/Papers/
+/notes/
+/sync/
+/private/
+
+# Local tooling
+node_modules/
+.DS_Store
+Thumbs.db
